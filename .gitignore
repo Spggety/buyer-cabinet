@@ -1,0 +1,5 @@
+node_modules
+dist
+*.tsbuildinfo
+# исходные материалы организатора: нужные файлы скопированы в src/data и public
+materials
