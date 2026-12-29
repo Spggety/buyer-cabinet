@@ -2,8 +2,8 @@ import { useRef } from 'react'
 import { DemoBar } from './components/DemoBar'
 import { ItemList } from './components/ItemList'
 import { PayerDetails } from './components/PayerDetails'
-import { StatusPanel } from './components/StatusPanel'
-import { TotalPanel } from './components/TotalPanel'
+import { Roadmap, StatusPanel } from './components/StatusPanel'
+import { InvoicePanel, TotalPanel } from './components/TotalPanel'
 import { baseOrder, summarize } from './domain/order'
 import type { ScenarioId } from './domain/scenarios'
 import { useScenario } from './useScenario'
@@ -29,7 +29,9 @@ export function App() {
             <p className="muted">{baseOrder.payer.name}</p>
           </header>
           <StatusPanel scenario={scenario} headlineRef={headlineRef} onDecide={decide} />
-          <TotalPanel scenario={scenario} summary={summary} invoice={baseOrder.invoice} />
+          <TotalPanel scenario={scenario} summary={summary} />
+          <Roadmap scenario={scenario} />
+          <InvoicePanel scenario={scenario} invoice={baseOrder.invoice} />
         </div>
         <ItemList scenario={scenario} summary={summary} />
         <PayerDetails payer={baseOrder.payer} />

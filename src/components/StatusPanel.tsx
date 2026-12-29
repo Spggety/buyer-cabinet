@@ -7,15 +7,9 @@ interface Props {
   onDecide: (id: ScenarioId) => void
 }
 
-const MARK = { done: '✓', current: '●', upcoming: '○' }
-const STATE_LABEL = { done: 'готово', current: 'сейчас', upcoming: 'впереди' }
-
 export function StatusPanel({ scenario, headlineRef, onDecide }: Props) {
-  const current = STAGES.findIndex((s) => s.id === scenario.stage)
-  const isFinal = current === STAGES.length - 1
-
   return (
-    <section className="status" aria-labelledby="status-title">
+    <section className="panel status" aria-labelledby="status-title">
       <div aria-live="polite">
         <h2 id="status-title" ref={headlineRef} tabIndex={-1}>
           {scenario.headline}
@@ -23,27 +17,45 @@ export function StatusPanel({ scenario, headlineRef, onDecide }: Props) {
         <p>{scenario.description}</p>
       </div>
 
-      <div className="action">
-        <h3 className={scenario.action ? 'attention' : undefined}>{scenario.action ? 'Нужно ваше действие' : 'От вас сейчас ничего не нужно'}</h3>
-        {scenario.action && <p>{scenario.action}</p>}
-        {scenario.stage === 'approval' && (
-          <div className="action-buttons">
-            <button type="button" className="button" onClick={() => onDecide('awaiting-payment')}>
-              Продолжить без тройника
-            </button>
-            <button type="button" className="button button-secondary" onClick={() => onDecide('matching')}>
-              Искать дальше
-            </button>
-          </div>
-        )}
-      </div>
+      {scenario.action ? (
+        <div className="action">
+          <h3>Нужно ваше действие</h3>
+          <p>{scenario.action}</p>
+          {scenario.stage === 'approval' && (
+            <div className="action-buttons">
+              <button type="button" className="button" onClick={() => onDecide('awaiting-payment')}>
+                Продолжить без тройника
+              </button>
+              <button type="button" className="button button-secondary" onClick={() => onDecide('matching')}>
+                Искать дальше
+              </button>
+            </div>
+          )}
+        </div>
+      ) : (
+        <p className="no-action">От вас сейчас ничего не нужно.</p>
+      )}
+    </section>
+  )
+}
 
-      <ol className="stages" aria-label="Обработка заявки">
+const STATE_LABEL = { done: 'готово', current: 'сейчас', upcoming: 'впереди' }
+
+export function Roadmap({ scenario }: { scenario: Scenario }) {
+  const current = STAGES.findIndex((s) => s.id === scenario.stage)
+  const isFinal = current === STAGES.length - 1
+
+  return (
+    <section className="panel panel-wide" aria-labelledby="roadmap-title">
+      <h2 id="roadmap-title">Обработка заявки</h2>
+      <ol className="stages">
         {STAGES.map((stage, index) => {
-          const state = index < current || (isFinal && index === current) ? 'done' : index === current ? 'current' : 'upcoming'
+          const state = index < current || isFinal ? 'done' : index === current ? 'current' : 'upcoming'
           return (
-            <li key={stage.id} className={`stage-${state}`} aria-current={index === current ? 'step' : undefined}>
-              <span aria-hidden="true">{MARK[state]}</span>
+            <li key={stage.id} className={`stage stage-${state}`} aria-current={index === current ? 'step' : undefined}>
+              <span className="stage-mark" aria-hidden="true">
+                {state === 'done' ? '✓' : index + 1}
+              </span>
               <span>
                 {stage.title}
                 <span className="sr-only">: {STATE_LABEL[state]}</span>

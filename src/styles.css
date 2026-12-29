@@ -143,35 +143,59 @@ h2[tabindex]:focus {
 
 /* Фон у сводки по заявке и у реквизитов, таблица остаётся на белом */
 .tinted {
-  padding: 2rem;
-  border-radius: 14px;
+  padding: 1.75rem 2rem 2rem;
+  border-radius: 16px;
   background: #f0f3f7;
 }
 
 .overview {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 2rem 4rem;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 0.75rem;
 }
 
 .overview header {
   grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
 }
 
 .items {
   padding: 2.5rem 2rem 1.75rem;
 }
 
-.status p {
-  max-width: 62ch;
+/* Части сводки: белые на общем фоне блока */
+.panel {
+  padding: 1.25rem 1.5rem;
+  border-radius: 10px;
+  background: #fff;
 }
 
-.status h2, .total h2, .invoice h2 + p {
+.panel-wide {
+  grid-column: 1 / -1;
+}
+
+.panel h2 {
   margin-bottom: 0.35rem;
 }
 
+.panel p {
+  max-width: 62ch;
+}
+
+.no-action {
+  margin-top: 0.75rem;
+  font-weight: 600;
+}
+
 .action {
-  margin-top: 1.25rem;
+  margin-top: 1rem;
+  padding: 0.9rem 1rem 1rem;
+  border-radius: 8px;
+  background: #fdf1e8;
+}
+
+.action h3 {
+  color: var(--attention);
 }
 
 .action-buttons {
@@ -181,23 +205,67 @@ h2[tabindex]:focus {
   margin-top: 0.75rem;
 }
 
+/* Этапы: кружки на одной линии, пройденный путь закрашен */
 .stages {
-  margin: 1.5rem 0 1.25rem;
-}
-
-.stages li {
   display: grid;
-  grid-template-columns: 1.5rem auto;
-  justify-content: start;
-  padding: 0.2rem 0;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 1rem 0 1.25rem;
 }
 
-.stage-upcoming {
-  color: var(--muted);
+.stage {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.5rem;
+  padding: 0 0.25rem;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.stage + .stage::before {
+  content: '';
+  position: absolute;
+  top: calc(1rem - 1px);
+  right: calc(50% + 1.4rem);
+  left: calc(-50% + 1.4rem);
+  height: 2px;
+  background: var(--line);
+}
+
+.stage-done + .stage::before {
+  background: var(--accent);
+}
+
+.stage-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.stage-done .stage-mark {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
 
 .stage-current {
   font-weight: 600;
+}
+
+.stage-current .stage-mark {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.stage-upcoming {
+  color: var(--muted);
 }
 
 .sr-only {
@@ -218,12 +286,24 @@ h2[tabindex]:focus {
   margin-top: 0.5rem;
 }
 
-.invoice {
-  margin-top: 1.75rem;
+.invoice h2 + p {
+  margin-bottom: 0.35rem;
 }
 
-.invoice .button {
-  margin: 1rem 0 0.6rem;
+.invoice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2.5rem;
+}
+
+.invoice-download {
+  flex-shrink: 0;
+  text-align: center;
+}
+
+.invoice-download .small {
+  margin-top: 0.4rem;
 }
 
 /* Товары */
@@ -323,7 +403,28 @@ h2[tabindex]:focus {
 
   .overview {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
+    gap: 0.75rem;
+  }
+
+  .overview {
+    padding: 1.25rem 0.5rem 0.5rem;
+  }
+
+  .overview header {
+    padding: 0 0.5rem 0.25rem;
+  }
+
+  .panel {
+    padding: 1rem;
+  }
+
+  .invoice {
+    display: block;
+  }
+
+  .invoice-download {
+    margin-top: 1rem;
+    text-align: left;
   }
 
   .item-head {
@@ -370,5 +471,33 @@ h2[tabindex]:focus {
 
   .payer dt {
     font-size: 1rem;
+  }
+}
+
+/* На телефоне путь идёт сверху вниз */
+@media (max-width: 560px) {
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .stage {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0;
+    text-align: left;
+  }
+
+  .stage > :last-child {
+    justify-self: start;
+  }
+
+  .stage + .stage::before {
+    top: -0.85rem;
+    right: auto;
+    left: calc(1rem - 1px);
+    width: 2px;
+    height: 0.7rem;
   }
 }
